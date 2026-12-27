@@ -1,5 +1,7 @@
 # DAG Doctor integration
 
+[Sameagol Studios](https://sameagolstudios.com/dag-doctor) · [Setup guide](https://sameagolstudios.com/dag-doctor/docs) · [Sample run](https://sameagolstudios.com/dag-doctor/demo)
+
 <!-- contentsweep-proven-capability:begin -->
 > Hand the next on-call engineer an evidence-linked diagnosis from an Airflow export.
 
@@ -55,13 +57,13 @@ The checked-in `examples/` contain owned synthetic inputs and qualified referenc
 Install this skill in the intended project, then choose the coding agents you use:
 
 ```sh
-npx skills add SameagolStudios/contentsweep-dag-doctor --skill diagnose-airflow-exports
+npx skills add SameagolStudios/dag-doctor --skill diagnose-airflow-exports
 ```
 
-For Claude Code, add the ContentSweep marketplace and install this product:
+For Claude Code, add the Sameagol Studios marketplace and install this product:
 
 ```sh
-claude plugin marketplace add SameagolStudios/contentsweep-supplier-feed-examples
+claude plugin marketplace add SameagolStudios/supplier-feed-examples
 claude plugin install contentsweep-dag-doctor@contentsweep
 ```
 
