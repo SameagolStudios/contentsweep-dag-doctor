@@ -1,6 +1,8 @@
 # DAG Doctor integration
 
-[Sameagol Studios](https://sameagolstudios.com/dag-doctor) · [Setup guide](https://sameagolstudios.com/dag-doctor/docs) · [Sample run](https://sameagolstudios.com/dag-doctor/demo)
+[Sameagol Studios](https://sameagolstudios.com/dag-doctor) · [Setup guide](https://sameagolstudios.com/dag-doctor/docs) · [Sample run](https://sameagolstudios.com/dag-doctor/demo) · [Synthetic sample ZIP](https://mcp.sameagolstudios.com/dag-doctor/demo/demo.zip)
+
+The Studio sample uses synthetic data and needs no account. Studio signup is private. The hosted instructions below apply to existing organizations. Keep credentials on the service that issued them.
 
 <!-- contentsweep-proven-capability:begin -->
 > Hand the next on-call engineer an evidence-linked diagnosis from an Airflow export.
@@ -11,7 +13,7 @@ Exported Airflow 3.2/3.3 DAG source and incident context. No live production acc
 
 The executor-mismatch demo returns DD-RUNTIME-006 with evidence. Removing the run ID produces needs_context without a hosted report debit.
 
-[Set up the handoff](https://mcp.contentsweep.ai/dag-doctor/docs#workflow-handoff) · [Runnable workflow](https://mcp.contentsweep.ai/dag-doctor/demos/exported-incident) · [Recorded output](https://mcp.contentsweep.ai/dag-doctor/demos/exported-incident/expected.json)
+[Setup guide](https://sameagolstudios.com/dag-doctor/docs) · [Workflow example](demo/README.md) · [Recorded output](demo/expected.json)
 <!-- contentsweep-proven-capability:end -->
 
 
@@ -83,7 +85,7 @@ Follow [client installation and recovery](CLIENTS.md). Native configuration exam
 
 Diagnose an exported Airflow executor mismatch.
 
-[Public walkthrough](https://mcp.contentsweep.ai/dag-doctor/demos/exported-incident) · [Runnable package](demo/README.md) · [Native agent evidence](demo/agent-evidence.json)
+[Sample walkthrough](https://sameagolstudios.com/dag-doctor/demo) · [Runnable package](demo/README.md) · [Native agent evidence](demo/agent-evidence.json)
 
 Owned synthetic input, actual recorded output, expected stop cases, checksums, installation and pricing. The page reports native agent verification separately from deterministic MCP checks. Live hosted execution uses your own private credentials and explicit evaluation allowance.
 <!-- contentsweep-product-demo:end -->

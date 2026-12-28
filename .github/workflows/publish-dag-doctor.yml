@@ -1,4 +1,4 @@
-name: DAG Doctor 1.0.1 PyPI release
+name: Verify DAG Doctor 1.0.1 distributions
 
 on:
   workflow_dispatch:
@@ -12,24 +12,22 @@ on:
         required: true
         type: string
       publish:
-        description: Upload the verified files to PyPI
+        description: Publishing is held pending Studio publisher verification. Leave this off to verify the files.
         default: false
         type: boolean
 
 permissions: {}
 
 concurrency:
-  group: contentsweep-dag-doctor-pypi
+  group: sameagol-studios-dag-doctor-verify
   cancel-in-progress: false
 
 jobs:
   release:
-    if: github.repository == 'founder-sweep/contentsweep-dag-doctor' && github.ref == 'refs/heads/main'
+    if: github.repository == 'SameagolStudios/dag-doctor' && github.repository_id == '1455468500' && github.ref == 'refs/heads/main' && !inputs.publish
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    environment: pypi
-    permissions:
-      id-token: write
+    permissions: {}
     steps:
       - name: Match both files to the reviewed SHA-256 digests
         shell: bash
@@ -63,7 +61,3 @@ jobs:
               (dist / filename).write_bytes(contents)
               print(f'Verified SHA-256 for {filename}')
           PY
-
-      - name: Publish the reviewed distributions to PyPI
-        if: inputs.publish
-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
