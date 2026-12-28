@@ -28,7 +28,7 @@ Deliver the verdict, evidence-linked cause or missing fields, coverage gaps, and
 
 An evidence-linked incident diagnosis with the next verification step, plus a missing-context decision for the incomplete export.
 
-[Example inputs, setup and recorded output](https://mcp.contentsweep.ai/dag-doctor/docs#workflow-handoff).
+[Setup guide](https://sameagolstudios.com/dag-doctor/docs) · [Sample inputs and results](https://sameagolstudios.com/dag-doctor/demo) · [Synthetic ZIP](https://mcp.sameagolstudios.com/dag-doctor/demo/demo.zip)
 
 [Reproduce a branch and join incident](https://github.com/SameagolStudios/dag-doctor#reproduce-a-branch-and-join-incident) · [Install the local package from PyPI](https://pypi.org/project/contentsweep-dag-doctor/)
 
