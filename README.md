@@ -35,6 +35,25 @@ python3.12 -m venv .venv-dag-doctor
 
 The example paths above refer to the prepared distribution bundle. Local MCP command: `.venv-dag-doctor/bin/dagdoctor-mcp`; tool: `diagnose_airflow_dag`. This local-only wheel has no hosted billing code. Local findings may produce exit 2, missing context exit 3, invalid input exit 5.
 
+## Is a queued Airflow task waiting for a pool slot?
+
+A log saying the pool is full gives you a lead. To tie that log to a particular task attempt, check the run identifier too. The [DAG Doctor sample ZIP](https://sameagolstudios.com/dag-doctor/demo) includes two pool incidents with identical task names and different evidence.
+
+Run this beside the extracted `fixtures` directory with Python 3. It compares the saved reports without importing a DAG or connecting to Airflow.
+
+```python
+import json
+from pathlib import Path
+for case in ("pool-wait", "pool-wait-missing-context"):
+    report = json.loads(Path("fixtures", case, "report.json").read_text())
+    diagnosis = report["metadata"]["diagnosis"]
+    print(report["verdict"], diagnosis["primary_cause"], diagnosis["missing_context"])
+```
+
+Expect `diagnosed DD-RUNTIME-004 []` and `needs_context DD-RUNTIME-004 ['run_id']`. The same candidate appears twice. Only the first incident identifies the run.
+
+Compare the two `incident.json` files. The complete one includes `run_id` set to `example-run`. For your own incident, recover the actual run ID from the matching task record, then check the assigned pool and available slots at the time of the wait. If the run is uncertain, keep the incident open. A pool warning by itself is a poor reason to increase capacity.
+
 ## Reproduce a branch and join incident
 
 After the local PyPI install, run this from the public example repository:
