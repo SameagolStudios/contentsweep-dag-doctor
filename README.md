@@ -108,3 +108,25 @@ Diagnose an exported Airflow executor mismatch.
 
 Owned synthetic input, actual recorded output, expected stop cases, checksums, installation and pricing. The page reports native agent verification separately from deterministic MCP checks. Live hosted execution uses your own private credentials and explicit evaluation allowance.
 <!-- contentsweep-product-demo:end -->
+
+## Is an Airflow branch join skipping a task or following a failed upstream?
+
+A branch can skip an upstream task intentionally. A task marked `upstream_failed` in an exported incident needs a separate check. In the [DAG Doctor branch-join fixture](https://sameagolstudios.com/dag-doctor/demo), the source and the incident both say something useful about the same join.
+
+Run this beside the extracted `fixtures` directory. It reads saved evidence only.
+
+```python
+import json
+from pathlib import Path
+
+case = Path("fixtures", "branch-join")
+incident = json.loads((case / "incident.json").read_text())
+report = json.loads((case / "report.json").read_text())
+print(incident["task_id"], incident["state"])
+print([finding["id"] for finding in report["findings"]])
+print(report["verdict"], report["metadata"]["diagnosis"]["primary_cause"])
+```
+
+Expect `join upstream_failed`, findings `DD-TRIGGER-001` and `DD-RUNTIME-001`, and `needs_review` with the runtime cause candidate `DD-RUNTIME-001`. The first finding concerns the join’s default success requirement. The runtime evidence points toward an upstream failure in this run. Check the state and logs of the selected upstream task before changing the trigger rule. If the selected task failed, a join rule change would leave that failure unresolved. If an unselected task was intentionally skipped, test the desired join behavior on a separate fixture.
+
+[Download the branch source and sampled incident](https://sameagolstudios.com/dag-doctor/demo).
