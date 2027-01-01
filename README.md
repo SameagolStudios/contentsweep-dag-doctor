@@ -130,3 +130,24 @@ print(report["verdict"], report["metadata"]["diagnosis"]["primary_cause"])
 Expect `join upstream_failed`, findings `DD-TRIGGER-001` and `DD-RUNTIME-001`, and `needs_review` with the runtime cause candidate `DD-RUNTIME-001`. The first finding concerns the join’s default success requirement. The runtime evidence points toward an upstream failure in this run. Check the state and logs of the selected upstream task before changing the trigger rule. If the selected task failed, a join rule change would leave that failure unresolved. If an unselected task was intentionally skipped, test the desired join behavior on a separate fixture.
 
 [Download the branch source and sampled incident](https://sameagolstudios.com/dag-doctor/demo).
+
+## What should you check when an Airflow task’s executor is missing from an export?
+
+The incident in the [DAG Doctor executor fixture](https://sameagolstudios.com/dag-doctor/demo) selects KubernetesExecutor. The supplied topology names LocalExecutor. The comparison can point to the right settings to inspect. An incomplete export can also explain the difference.
+
+From the extracted demo, run this Python 3 comparison. It reads the saved incident and diagnosis without connecting to a deployment.
+
+```python
+import json
+from pathlib import Path
+
+case = Path("fixtures", "executor-mismatch")
+incident = json.loads((case / "incident.json").read_text())
+report = json.loads((case / "report.json").read_text())
+print(incident["executor"], sorted(incident["executor_topology"]))
+print(report["verdict"], report["metadata"]["diagnosis"]["primary_cause"])
+```
+
+Expect `KubernetesExecutor ['LocalExecutor']` and `needs_review DD-RUNTIME-006`. Compare the exported task’s executor setting with topology from the same deployment and run. If they agree in the live evidence, correct the export before acting; if they disagree, ask the operator which configuration applies to that task. The fixture gives a reason to investigate and does not establish that a live cluster lacks an executor.
+
+[Download the incident and saved diagnosis](https://sameagolstudios.com/dag-doctor/demo).
