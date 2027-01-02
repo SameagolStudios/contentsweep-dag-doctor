@@ -151,3 +151,27 @@ print(report["verdict"], report["metadata"]["diagnosis"]["primary_cause"])
 Expect `KubernetesExecutor ['LocalExecutor']` and `needs_review DD-RUNTIME-006`. Compare the exported task’s executor setting with topology from the same deployment and run. If they agree in the live evidence, correct the export before acting; if they disagree, ask the operator which configuration applies to that task. The fixture gives a reason to investigate and does not establish that a live cluster lacks an executor.
 
 [Download the incident and saved diagnosis](https://sameagolstudios.com/dag-doctor/demo).
+
+## Why check for network calls when an Airflow scheduler loads a DAG?
+
+An external lookup placed at the top of a DAG file may run while the scheduler parses the file. A call in an ordinary function body runs when something invokes it. That distinction matters when you investigate a slow or unreliable import.
+
+This Python 3 example compares the two shapes of a small fictional source file. It parses strings as syntax and sends no requests.
+
+```python
+import ast
+
+cases = {
+    "module": "import requests\nrequests.get('https://example.invalid/')\n",
+    "function": "import requests\ndef get_data():\n    requests.get('https://example.invalid/')\n",
+}
+for name, source in cases.items():
+    tree = ast.parse(source)
+    top_calls = [node for node in tree.body
+                 if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)]
+    print(name, len(top_calls))
+```
+
+Expect `module 1` and `function 0`. DAG Doctor’s static check flags the synthetic top-level call under `DD-PARSE-002`. Remove the import-time dependency from a copy and compare the report. A static check can point to the call site. Use scheduler logs and timing from the matching deployment to establish which work actually ran during parsing.
+
+[See a saved DAG source and incident comparison](https://sameagolstudios.com/dag-doctor/demo).
